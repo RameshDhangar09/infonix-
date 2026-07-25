@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HYT Engineering &amp; SAFOP S.p.A. — Global Railway Technology Partner</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app-shell">
+
+  <!-- ============================ HEADER ============================ -->
+  <header id="kiosk-header">
+    <div class="brand-lockup">
+      <div class="brand-mark hyt">
+          <img src="images/company/HYT_logo.png" alt="HYT Engineering"> 
+      </div>
+      <div class="brand-divider"></div>
+      <div class="brand-mark safop">
+        <img src="images/company/SAFOP_LOGO.png" alt="SAFOP S.p.A."> 
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="header-clock" id="header-clock">--:--</span>
+      <button class="icon-btn" id="home-icon-btn" title="Home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================ SCREENS ============================ -->
+  <main>
+
+    <!-- ---------- HOME ---------- -->
+    <section class="screen active" id="screen-home">
+      <div class="hero blueprint">
+        <div class="scanline"></div>
+
+        <div class="hero-logos">
+          <div class="hero-logo-block hyt">
+           <img src="images/company/HYT_logo.png" alt="HYT Engineering"> 
+          </div>
+          <span class="plus">+</span>
+          <div class="hero-logo-block safop">
+             <img src="images/company/SAFOP_LOGO.png" alt="SAFOP S.p.A."> 
+          </div>
+        </div>
+
+        <h1 class="hero-tagline">Global Railway Technology Partner</h1>
+        <p class="hero-sub">Precision CNC wheel &amp; axle machining solutions for rolling stock production and maintenance, engineered across two continents since 1977 and 1923.</p>
+
+        <div class="brand-cards">
+          <div class="brand-card safop">
+            <h3>HYT Engineering</h3>
+            <p class="since">Established 1977 · Pune, India</p>
+            <ul>
+              <li>45+ Years of Engineering Excellence</li>
+              <li>Global Railway Solutions Provider</li>
+              <li>1100+ Machines Installed Worldwide</li>
+              <li>Trusted by Leading Railways Across the Globe</li>
+            </ul>
+          </div>
+          <div class="brand-card  hyt">
+            <h3>SAFOP S.p.A.</h3>
+            <p class="since">Established 1923 · Italy</p>
+            <ul>
+              <li>100+ Years of Engineering Excellence</li>
+              <li>European Technology, Global Expertise</li>
+              <li>1,430+ Machines Installed Worldwide</li>
+              <li>Trusted by Leading Railways Across the Globe</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button class="action-btn" data-goto="products">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Explore Products</span>
+          </button>
+          <button class="action-btn" data-goto="about">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+            <span>Global Presence</span>
+          </button>
+          <button class="action-btn" data-goto="projects" data-project-filter="hyt">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg>
+            <span>HYT Projects</span>
+          </button>
+          <button class="action-btn" data-goto="projects" data-project-filter="safop">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg>
+            <span>SAFOP Projects</span>
+          </button>
+          <button class="action-btn" data-goto="about">
+            <svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4 9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
+            <span>About HYT</span>
+          </button>
+          <button class="action-btn" data-goto="about">
+            <svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4 9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
+            <span>About SAFOP</span>
+          </button>
+          <button class="action-btn" data-goto="contact">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+            <span>Contact Us</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ABOUT ---------- --> 
+    
+    <section class="screen" id="screen-about">
+      <p class="eyebrow">Worldwide</p>
+      <h2 class="screen-title" style="font-size:38px;margin-bottom:20px;">Global Presence</h2>
+      <div class="map-wrap" id="world-map">
+        <div class="map-canvas" id="map-canvas"></div>
+        <div class="map-controls">
+          <button class="map-ctrl-btn" id="map-zoom-in" type="button" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="map-ctrl-btn" id="map-zoom-out" type="button" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </button>
+          <button class="map-ctrl-btn map-ctrl-reset" id="map-reset" type="button" aria-label="Reset view">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
+          </button>
+        </div>
+        <div class="map-hint" id="map-hint">Pinch or scroll to zoom · Drag to pan</div>
+      </div>
+       <p style="color:var(--grey-mid);font-size:13.5px;margin-top:14px;">Tap a glowing marker to see all completed projects in that country, then tap "Learn More" on any project for full details and photos. </p>  
+      
+       <p class="eyebrow">Company</p>
+      <h2 class="screen-title">Engineering Excellence Since 1977</h2>
+
+      <div class="timeline" id="timeline-track"></div>
+      <div class="timeline-detail" id="timeline-detail"></div>
+
+      <div class="trio-grid">
+        <div class="trio-card">
+          <div class="blueprint-frame"><span class="bf-tr"></span><span class="bf-bl"></span>
+            <img src="images/company/facility.svg" alt="Manufacturing facility">
+          </div>
+          <h4>HYT Engineering Head Office</h4>
+          <p>CNC production, precision assembly and in-house testing across HYT and SAFOP facilities in India and Italy.</p>
+        </div>
+        <div class="trio-card">
+          <div class="blueprint-frame"><span class="bf-tr"></span><span class="bf-bl"></span>
+            <img src="images/company/safop-office.svg" alt="Research and development team">
+          </div>
+          <h4>SAFOP S.p.A. Head Office</h4>
+          <p>A dedicated engineering team advancing wheel and axle machining technology for evolving rolling stock designs.</p>
+        </div>
+        <div class="trio-card">
+          <div class="blueprint-frame"><span class="bf-tr"></span><span class="bf-bl"></span>
+            <img src="images/company/facility.svg" alt="Global service network">
+          </div>
+          <h4>Service Network</h4>
+          <p>Field service, spares and AMC/CAMC support delivered to railway workshops and depots worldwide.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ---------- PRODUCTS ---------- -->
+    <section class="screen" id="screen-products">
+      <p class="eyebrow">Product Portfolio</p>
+      <h2 class="screen-title">Railway Wheel &amp; Axle Maintenance Solutions</h2>
+      <div class="category-tabs" id="category-tabs"></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- ---------- VIDEOS ---------- -->
+    <section class="screen" id="screen-videos">
+      <p class="eyebrow">Media</p>
+      <h2 class="screen-title">See Our Machines in Action</h2>
+      <div class="video-grid" id="video-grid"></div>
+    </section>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <section class="screen" id="screen-projects">
+      <p class="eyebrow">Installed Base</p>
+      <h2 class="screen-title">Projects Around the World</h2>
+      <div class="category-tabs" id="project-filters"></div>
+      <div class="product-grid" id="project-grid"></div>
+    </section>
+
+    <!-- ---------- CATALOGUE ---------- -->
+    <section class="screen" id="screen-catalogue">
+      <p class="eyebrow">Downloads</p>
+      <h2 class="screen-title">Explore Our Complete Product Range</h2>
+      <div class="catalogue-layout">
+        <div class="catalogue-preview">
+          <div class="blueprint-frame"><span class="bf-tr"></span><span class="bf-bl"></span>
+            <img src="images/products/portal-wheel-lathe.svg" alt="Catalogue preview">
+          </div>
+        </div>
+        <div class="catalogue-side">
+         <!--<p>Download the complete HYT Engineering &amp; SAFOP S.p.A. product catalogue, covering the full wheel and axle machining range, technical specifications and global installation references.</p>
+          <a class="btn-primary" style="display:inline-block;text-decoration:none;text-align:center;" href="documents/catalogue.pdf" download>Download Catalogue</a> --> 
+          <div class="qr-block">
+           <img class="qr-graphic" src="images/company/export_11.png" alt="HYT QR Code">
+            <div class="label">Scan to Download Catalogue</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT ---------- -->
+    <section class="screen" id="screen-contact">
+      <p class="eyebrow">Get in Touch</p>
+      <h2 class="screen-title">Let's Discuss Your Railway Maintenance Requirements</h2>
+
+      <div class="registration-banner">
+        <div class="registration-info">
+          <p class="eyebrow" style="color:#FFD8B8;">Scan and Submit Your Contact Information</p>
+          <h3>HYT Engineering — InnoTrans 2026 Visitor </h3>
+          <p>Scan the QR code with your phone to fill out the official registration form, or tap the button below to open it here on the kiosk.</p>
+          <!--<a class="btn-primary" href="https://forms.office.com/r/XXs4MnNqzG" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;text-align:center;">Open Registration Form</a> -->
+        </div>
+        <div class="registration-qr">
+          <img src="images/company/registration-qr.png" alt="Scan to open Africa Rail 2026 visitor registration form">
+          <div class="label">Scan to Register</div>
+        </div>
+      </div>
+      <br> <br><br>
+
+    <!-- <p class="eyebrow" style="margin-top:44px;">Or Leave Your Details Here</p>
+      <h3 class="quick-enquiry-title">Quick On-Site Enquiry</h3>
+      <div class="contact-layout">
+        <form class="contact-form" id="lead-form">
+          <div class="form-row">
+            <div class="form-group"><label>Name</label><input type="text" id="f-name" class="vk-input" inputmode="none" required></div>
+            <div class="form-group"><label>Company</label><input type="text" id="f-company" class="vk-input" inputmode="none"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Country</label><input type="text" id="f-country" class="vk-input" inputmode="none"></div>
+            <div class="form-group"><label>Mobile Number</label><input type="tel" id="f-mobile" class="vk-input" inputmode="none"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Email</label><input type="email" id="f-email" class="vk-input" inputmode="none" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Requirement</label><textarea id="f-requirement" class="vk-input" inputmode="none" placeholder="Tell us about your wheel/axle maintenance requirement"></textarea></div>
+          </div>
+          <button type="submit" class="btn-primary">Submit Enquiry</button>
+        </form> -->
+        <div class="contact-side">
+          <div class="contact-info-card" style="background:var(--hyt-orange-dark);">
+            <h4>HYT Engineering Company Pvt. Ltd.</h4>
+            <p>Pune, Maharashtra, India<br>www.hytengineering.com<br>info@hytengineering.com<br>Est. 1977</p>
+          </div>
+          <div class="contact-info-card" >
+            <h4>SAFOP S.p.A.</h4>
+            <p>Pordenone, Italy<br>www.safop.com<br>safop@safop.com<br>Est. 1923</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ FOOTER NAV ============================ -->
+  <footer id="kiosk-footer">
+     <button class="nav-btn" data-screen="about">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg>Home 
+    </button>
+    <button class="nav-btn" data-screen="home">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>About HYT &amp; SAFOP
+    </button>
+   
+    <button class="nav-btn" data-screen="products">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Products
+    </button>
+    <button class="nav-btn" data-screen="videos">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="none"/></svg>Videos
+    </button>
+    <button class="nav-btn" data-screen="projects">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg>Projects
+    </button>
+    <button class="nav-btn" data-screen="catalogue">
+      <svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v5h5"/></svg>Catalogue
+    </button>
+    <button class="nav-btn" data-screen="contact">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>Contact
+    </button>
+  </footer>
+
+  <!-- ============================ PRODUCT DETAIL OVERLAY ============================ -->
+  <div class="overlay" id="product-overlay">
+    <div class="overlay-panel">
+      <div class="overlay-head">
+        <h3 id="pd-title">Product Name</h3>
+        <button class="overlay-close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="overlay-body">
+        <div class="tabbar">
+          <button class="active" data-tab="tab-overview">Overview</button>
+          <button data-tab="tab-features">Features</button>
+          <button data-tab="tab-specs">Specifications</button>
+          <button data-tab="tab-process">Working Process</button>
+          <button data-tab="tab-applications">Applications</button>
+          <button data-tab="tab-projects">Installed Projects</button>
+          <button data-tab="tab-video">Video</button>
+        </div>
+
+        <div class="tabpane active" id="tab-overview">
+          <div class="blueprint-frame" style="max-width:520px;margin-bottom:20px;"><span class="bf-tr"></span><span class="bf-bl"></span>
+            <img id="pd-overview-img" src="" alt="Product render">
+          </div>
+          <p id="pd-overview-text" style="font-size:16px;line-height:1.6;color:var(--ink);"></p>
+        </div>
+
+        <div class="tabpane" id="tab-features">
+          <ul id="pd-features" style="font-size:15.5px;line-height:1.9;color:var(--ink);padding-left:20px;"></ul>
+        </div>
+
+        <div class="tabpane" id="tab-specs">
+          <table class="spec-table"><tbody id="pd-specs"></tbody></table>
+        </div>
+
+        <div class="tabpane" id="tab-process">
+          <div class="process-steps" id="pd-process"></div>
+        </div>
+
+        <div class="tabpane" id="tab-applications">
+          <ul id="pd-applications" style="font-size:15.5px;line-height:1.9;color:var(--ink);padding-left:20px;"></ul>
+        </div>
+
+        <div class="tabpane" id="tab-projects">
+          <div class="product-grid" id="pd-projects"></div>
+        </div>
+
+        <div class="tabpane" id="tab-video">
+          <div id="pd-video-wrap"></div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-primary" onclick="alert('Sample action — connect this button to your brochure PDF or lead-capture flow.')">Download Brochure</button>
+          <button class="btn-secondary" data-goto="contact" onclick="document.getElementById('product-overlay').classList.remove('show')">Request Information</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ COUNTRY PROJECTS POPUP ============================ -->
+  <div class="overlay" id="country-popup">
+    <div class="overlay-panel country-popup-panel">
+      <div class="overlay-head">
+        <div>
+          <h3 id="country-popup-title">Country — Completed Projects</h3>
+          <span class="country-popup-count" id="country-popup-count"></span>
+        </div>
+        <button class="overlay-close" id="close-country-popup"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="overlay-body">
+        <div class="proj-card-grid" id="country-popup-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ PROJECT DETAIL MODAL ============================ -->
+  <div class="overlay" id="project-detail-modal">
+    <div class="overlay-panel pdm-panel">
+      <div class="overlay-head">
+        <h3 id="pdm-title">Project Detail</h3>
+        <button class="overlay-close" id="close-project-detail"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="overlay-body">
+        <div class="tabbar">
+          <button class="active" data-tab="pdm-tab-info">Project Information</button>
+          <button data-tab="pdm-tab-gallery">Project Gallery</button>
+        </div>
+
+        <div class="tabpane active" id="pdm-tab-info">
+          <div class="pdm-info-grid" id="pdm-info"></div>
+        </div>
+
+        <div class="tabpane" id="pdm-tab-gallery">
+          <div class="pdm-gallery">
+            <button class="pdm-nav pdm-prev" id="pdm-prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="pdm-gallery-main" id="pdm-gallery-main"></div>
+            <button class="pdm-nav pdm-next" id="pdm-next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="pdm-gallery-counter" id="pdm-gallery-counter"></div>
+          <div class="pdm-gallery-thumbs" id="pdm-gallery-thumbs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ IMAGE LIGHTBOX ============================ -->
+  <div class="video-modal" id="image-lightbox">
+    <button class="icon-btn close-video" id="close-lightbox"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button class="pdm-nav pdm-prev lightbox-nav" id="lightbox-prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="stage"><img id="lightbox-img" src="" alt="Enlarged project photo" style="width:100%;border-radius:8px;"></div>
+    <button class="pdm-nav pdm-next lightbox-nav" id="lightbox-next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <!-- ============================ VIDEO MODAL ============================ -->
+  <div class="video-modal" id="video-modal">
+    <button class="icon-btn close-video" id="close-video-modal"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="stage" id="video-stage"></div>
+  </div>
+
+  <!-- ============================ THANK YOU OVERLAY ============================ -->
+  <div class="thankyou-overlay" id="thankyou-overlay">
+    <div class="checkmark"><svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></svg></div>
+    <h2>Thank You For Connecting With HYT Engineering</h2>
+    <p>Our team will get in touch with you shortly. Returning to the home screen…</p>
+  </div>
+
+  <!-- ============================ SCREENSAVER ============================ -->
+  <div id="screensaver">
+    <div class="ss-sweep"></div>
+    <div class="ss-logos">
+      <span class="name orange">HYT</span>
+      <span class="plus" style="color:#9FC1DA;font-family:var(--font-display);font-size:40px;">+</span>
+      <span class="name">SAFOP</span>
+    </div>
+    <div class="ss-tag">Global Railway Technology Partner</div>
+    <div class="ss-hint">Touch anywhere to begin</div>
+  </div>
+  <!-- ============================ ON-SCREEN KEYBOARD ============================ -->
+  <div id="virtual-keyboard" class="virtual-keyboard">
+    <div class="vk-field-label" id="vk-field-label">Typing…</div>
+    <div class="vk-rows" id="vk-rows"></div>
+  </div>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "theme": "Industrial Precision & Tactical Glow",
+  "context": "Kiosk Touchscreen Experience (1920x1080 landscape) for Railway Exhibitions",
+  "typography": {
+    "font_cdn": "<link href=\"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Outfit:wght@300;400;600&display=swap\" rel=\"stylesheet\">",
+    "headings": {
+      "family": "'Barlow Condensed', sans-serif",
+      "weights": [600, 800],
+      "usage": "H1, H2, large numbers, stats, and primary map prompts.",
+      "letter_spacing": "tracking-wider or 0.05em to 0.1em"
+    },
+    "body": {
+      "family": "'Outfit', sans-serif",
+      "weights": [300, 400, 600],
+      "usage": "Tooltips, paragraphs, navigation links, and micro-copy."
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "base": "#05050A",
+      "surface_glass": "rgba(20, 20, 25, 0.7)",
+      "surface_solid": "#12121A"
+    },
+    "accents": {
+      "primary_kinetic": "#FF5E00",
+      "secondary_tech": "#00E5FF"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "rgba(255, 255, 255, 0.6)",
+      "disabled": "rgba(255, 255, 255, 0.3)"
+    },
+    "borders": {
+      "glass": "rgba(255, 255, 255, 0.08)",
+      "active": "rgba(255, 94, 0, 0.5)"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(20, 20, 25, 0.7); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);",
+    "ripple_effect": "Custom CSS keyframe animation attached to click events. Circles expanding from the touch origin with fading opacity. Essential for touchscreen tactile feedback.",
+    "glow_effects": "Use box-shadow: 0 0 15px rgba(255, 94, 0, 0.5) for active map pins and active navigation states.",
+    "particle_background": "Subtle floating particles running in the background for immersion (use particles.js or canvas)."
+  },
+  "layouts": {
+    "global": "Fixed 1920x1080 viewport. No default scrolling (overflow: hidden on body). All content transitions are horizontal sliding or modal popups to maintain the map as the persistent background context.",
+    "header": "Persistent Glassmorphism top bar. Z-index 50. Logos on left, Multi-language flags on right, center navigation.",
+    "home_screen": "Fullscreen ECharts World Map. Floating 'Attract Mode' speech bubbles pulsating near key countries. Bottom left corner: 'Touch Anywhere to Explore' animated prompt.",
+    "about_us": "Bento Grid layout (Mode A). Floating glass container over the blurred map. Heavy use of images and large typography.",
+    "contact_us": "Split layout. Left: Company details & 'Let's Connect'. Right: Massive scannable QR codes for vCard, Website, and Catalogue.",
+    "touch_targets": "Minimum 64x64 pixels for any interactive element (buttons, map pins, language selector)."
+  },
+  "motion_and_animations": {
+    "attract_mode": "If idle for 60s, slowly pan the map globally. Fade in massive animated typography in the background.",
+    "map_pins": "ECharts 'effectScatter' with ripple animation (pulse).",
+    "page_transitions": "GSAP slide up/down or fade-in with blur (backdrop-filter animation).",
+    "micro_interactions": "Scale down slightly on touch (transform: scale(0.96)) to mimic physical button press."
+  },
+  "libraries": {
+    "map_and_data": {
+      "name": "Apache ECharts",
+      "cdn": "https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js",
+      "reason": "Best for pure JS interactive glowing map pins (effectScatter) and smooth panning without API keys."
+    },
+    "animations": {
+      "name": "GSAP (GreenSock)",
+      "cdn": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",
+      "reason": "Industry standard for complex timelines and UI transitions."
+    },
+    "icons": {
+      "name": "Phosphor Icons",
+      "cdn": "<script src=\"https://unpkg.com/@phosphor-icons/web\"></script>",
+      "reason": "Premium look, highly customizable line weights."
+    }
+  },
+  "component_instructions": {
+    "world_map": "Initialize ECharts with a dark theme GeoJSON map. Fetch GeoJSON from 'https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/world.json'. Map styling: itemStyle: { areaColor: '#12121A', borderColor: '#2A2A35' }. Use series type 'effectScatter' for glowing project pins.",
+    "floating_prompts": "Absolute positioned divs using Glassmorphism. Animate using CSS up/down (y: -10px to 10px) continuously.",
+    "qr_codes": "Render clean SVG or PNG QR codes with a solid white background (for scan reliability) but placed within a dark glassmorphic card.",
+    "language_selector": "Dropdown must open upwards or downwards with large hit areas. Include CSS flags."
+  },
+  "image_urls": [
+    {
+      "category": "hero_background_abstract_or_home",
+      "url": "https://images.unsplash.com/photo-1784556669756-bb7f0b61bb32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBoaWdoJTIwc3BlZWQlMjB0cmFpbiUyMGRhcmt8ZW58MHx8fHwxNzg1MTM5NzA1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "A red and dark train speeds past with motion blur (Use for attract mode background or About us header)"
+    },
+    {
+      "category": "manufacturing_excellence",
+      "url": "https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxpbmR1c3RyaWFsJTIwZW5naW5lZXJpbmclMjBtYW51ZmFjdHVyaW5nfGVufDB8fHx8MTc4NTEzOTcwNXww&ixlib=rb-4.1.0&q=85",
+      "description": "Interior of large industrial factory"
+    },
+    {
+      "category": "railway_infrastructure_projects",
+      "url": "https://images.unsplash.com/photo-1568820577012-d581e7debd21?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxyYWlsd2F5JTIwaW5mcmFzdHJ1Y3R1cmUlMjBzdW5zZXR8ZW58MHx8fHwxNzg1MTM5NzA1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Black train on railway during golden hour"
+    },
+    {
+      "category": "engineering_capabilities",
+      "url": "https://images.unsplash.com/photo-1717386255773-1e3037c81788?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZW5naW5lZXJpbmclMjBtYW51ZmFjdHVyaW5nfGVufDB8fHx8MTc4NTEzOTcwNXww&ixlib=rb-4.1.0&q=85",
+      "description": "A large machine in a building"
+    }
+  ],
+  "accessibility_and_testing": {
+    "test_attributes": "All interactive elements must have `data-testid` attributes (e.g., `data-testid='map-pin-italy'`, `data-testid='nav-about-btn'`).",
+    "contrast": "Ensure text over glassmorphism has sufficient contrast (use text-shadow if necessary).",
+    "touch": "No double-tap to zoom on UI elements (disable via CSS touch-action: manipulation)."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "No React, No Node.js build steps, No Webpack/Vite. Use PURE HTML (index.html), CSS (styles.css), and JS (script.js).",
+    "Do not use transparent backgrounds for dropdowns/modals over the map. ALWAYS use solid colors or heavy glassmorphism (backdrop-filter: blur(24px)).",
+    "Ensure touch targets are massive. This is a 1920x1080 touchscreen. Buttons should be min 64px tall.",
+    "Use ECharts for the World Map. Load a GeoJSON file via fetch() and render it using the 'map' series. Add 'effectScatter' for the glowing pins.",
+    "Avoid generic 'AI slop' gradients. Stick to the Industrial Precision palette: Midnight Obsidian (#05050A) and Signal Amber (#FF5E00).",
+    "Include a custom CSS Ripple Effect class that triggers via JavaScript on touch/click events.",
+    "Use HTML data-* attributes to store project data for the map pins to populate the popups dynamically.",
+    "Never use placeholder image URLs like 'via.placeholder.com'. Use the Unsplash URLs provided in the design guidelines.",
+    "Implement an 'Attract Mode'. If no interaction occurs for 60 seconds, show floating prompts ('Touch anywhere to explore') and rotate the world map slowly."
+  ]
+}

@@ -1,113 +1,464 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#05050A" />
+  <title>HYT Engineering &amp; SAFOP — Global Railway Solutions</title>
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- React mount point (kept as no-op safety) -->
+  <div id="root" style="display:none"></div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
-                api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
-    </body>
+  <!-- Particle canvas background -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ripple overlay layer -->
+  <div id="ripple-layer" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header id="app-header" class="app-header" data-testid="app-header">
+    <div class="header-left">
+      <div class="brand-lockup" data-testid="brand-lockup">
+        <div class="brand-mark brand-mark-hyt" aria-hidden="true">
+          <div class="brand-mark-icon"><i class="ph-fill ph-lightning"></i></div>
+          <div class="brand-mark-text">
+            <span class="brand-name">HYT</span>
+            <span class="brand-sub">Engineering</span>
+          </div>
+        </div>
+        <div class="brand-divider"></div>
+        <div class="brand-mark brand-mark-safop" aria-hidden="true">
+          <div class="brand-mark-icon amber"><i class="ph-fill ph-train"></i></div>
+          <div class="brand-mark-text">
+            <span class="brand-name">SAFOP</span>
+            <span class="brand-sub">Power Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="header-nav" data-testid="header-nav">
+      <button class="nav-btn active" data-nav="home" data-testid="nav-home-btn">
+        <i class="ph ph-globe-hemisphere-west"></i><span data-i18n="nav.home">Home</span>
+      </button>
+      <button class="nav-btn" data-nav="about" data-testid="nav-about-btn">
+        <i class="ph ph-buildings"></i><span data-i18n="nav.about">About Us</span>
+      </button>
+      <button class="nav-btn" data-nav="products" data-testid="nav-products-btn">
+        <i class="ph ph-stack"></i><span data-i18n="nav.products">Solutions</span>
+      </button>
+      <button class="nav-btn" data-nav="contact" data-testid="nav-contact-btn">
+        <i class="ph ph-paper-plane-tilt"></i><span data-i18n="nav.contact">Let's Connect</span>
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <div class="lang-selector" data-testid="lang-selector">
+        <button class="lang-current" id="lang-current-btn" data-testid="lang-current-btn">
+          <span class="flag" id="lang-current-flag">🇬🇧</span>
+          <span class="lang-code" id="lang-current-code">EN</span>
+          <i class="ph ph-caret-down"></i>
+        </button>
+        <div class="lang-menu" id="lang-menu" data-testid="lang-menu">
+          <button class="lang-option" data-lang="en" data-testid="lang-option-en">
+            <span class="flag">🇬🇧</span><span>English</span>
+          </button>
+          <button class="lang-option" data-lang="de" data-testid="lang-option-de">
+            <span class="flag">🇩🇪</span><span>Deutsch</span>
+          </button>
+          <button class="lang-option" data-lang="it" data-testid="lang-option-it">
+            <span class="flag">🇮🇹</span><span>Italiano</span>
+          </button>
+          <button class="lang-option" data-lang="pl" data-testid="lang-option-pl">
+            <span class="flag">🇵🇱</span><span>Polski</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-clock" data-testid="header-clock">
+        <span id="clock-time">--:--</span>
+        <span class="clock-label" data-i18n="header.live">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SCREENS ================= -->
+  <main id="app-main">
+
+    <!-- ---------- HOME SCREEN (MAP) ---------- -->
+    <section class="screen screen-home active" id="screen-home" data-testid="screen-home">
+      <div id="world-map" data-testid="world-map"></div>
+
+      <!-- Hero title overlay -->
+      <div class="home-hero" data-testid="home-hero">
+        <div class="hero-eyebrow">
+          <span class="dot-live"></span>
+          <span data-i18n="home.eyebrow">Powering Rail Networks Since 1968</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-l1" data-i18n="home.title1">Engineered in Italy.</span>
+          <span class="hero-title-l2" data-i18n="home.title2">Delivered <em>Worldwide</em>.</span>
+        </h1>
+        <p class="hero-lead" data-i18n="home.lead">
+          Explore over <strong>500+ railway installations</strong> across <strong>62 countries</strong>. Traction substations, power distribution, and mission-critical rail infrastructure by HYT &amp; SAFOP.
+        </p>
+
+        <div class="hero-stats" data-testid="hero-stats">
+          <div class="stat"><span class="stat-num" data-count="62">62</span><span class="stat-label" data-i18n="home.stats.countries">Countries</span></div>
+          <div class="stat"><span class="stat-num" data-count="500">500+</span><span class="stat-label" data-i18n="home.stats.projects">Projects</span></div>
+          <div class="stat"><span class="stat-num" data-count="55">55</span><span class="stat-label" data-i18n="home.stats.years">Years</span></div>
+          <div class="stat"><span class="stat-num" data-count="24">24/7</span><span class="stat-label" data-i18n="home.stats.support">Support</span></div>
+        </div>
+      </div>
+
+      <!-- Floating attract-mode speech bubbles -->
+      <div class="attract-bubbles" aria-hidden="true">
+        <div class="bubble bubble-1"><i class="ph-fill ph-hand-waving"></i><span data-i18n="attract.b1">Explore Our Global Projects</span></div>
+        <div class="bubble bubble-2"><i class="ph-fill ph-globe"></i><span data-i18n="attract.b2">Touch Any Country to Discover Our Installations</span></div>
+        <div class="bubble bubble-3"><i class="ph-fill ph-train"></i><span data-i18n="attract.b3">Tap a Pin to View Project Details</span></div>
+        <div class="bubble bubble-4"><i class="ph-fill ph-sparkle"></i><span data-i18n="attract.b4">500+ Railway Installations Worldwide</span></div>
+      </div>
+
+      <!-- Touch-to-explore prompt -->
+      <div class="touch-prompt" data-testid="touch-prompt">
+        <div class="touch-prompt-ring"></div>
+        <div class="touch-prompt-ring delay"></div>
+        <div class="touch-prompt-core"><i class="ph-fill ph-hand-pointing"></i></div>
+        <div class="touch-prompt-text">
+          <span class="tp-line1" data-i18n="home.touch.line1">Touch the Map</span>
+          <span class="tp-line2" data-i18n="home.touch.line2">Discover our Global Projects</span>
+        </div>
+      </div>
+
+      <!-- Region filter chips -->
+      <div class="region-filters" data-testid="region-filters">
+        <span class="rf-label" data-i18n="home.filter.label">Filter</span>
+        <button class="rf-chip active" data-region="all" data-testid="region-all"><span data-i18n="home.filter.all">All</span></button>
+        <button class="rf-chip" data-region="europe" data-testid="region-europe"><span data-i18n="home.filter.europe">Europe</span></button>
+        <button class="rf-chip" data-region="asia" data-testid="region-asia"><span data-i18n="home.filter.asia">Asia</span></button>
+        <button class="rf-chip" data-region="middle-east" data-testid="region-middle-east"><span data-i18n="home.filter.me">Middle East</span></button>
+        <button class="rf-chip" data-region="africa" data-testid="region-africa"><span data-i18n="home.filter.africa">Africa</span></button>
+        <button class="rf-chip" data-region="americas" data-testid="region-americas"><span data-i18n="home.filter.americas">Americas</span></button>
+        <button class="rf-chip" data-region="oceania" data-testid="region-oceania"><span data-i18n="home.filter.oceania">Oceania</span></button>
+      </div>
+
+      <!-- Map controls -->
+      <div class="map-controls" data-testid="map-controls">
+        <button class="mc-btn" data-map-action="zoom-in" data-testid="map-zoom-in" aria-label="Zoom in"><i class="ph-bold ph-plus"></i></button>
+        <button class="mc-btn" data-map-action="zoom-out" data-testid="map-zoom-out" aria-label="Zoom out"><i class="ph-bold ph-minus"></i></button>
+        <button class="mc-btn" data-map-action="reset" data-testid="map-reset" aria-label="Reset view"><i class="ph-bold ph-arrows-out"></i></button>
+      </div>
+    </section>
+
+    <!-- ---------- ABOUT US ---------- -->
+    <section class="screen screen-about" id="screen-about" data-testid="screen-about">
+      <div class="scroll-shell">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="about.eyebrow">About the Group</span>
+          <h2 class="section-title" data-i18n="about.title">Two Names. One Legacy of Rail Excellence.</h2>
+          <p class="section-lead" data-i18n="about.lead">HYT Engineering and SAFOP together form a vertically integrated railway power engineering group headquartered in Italy, delivering end-to-end traction and infrastructure solutions to the world's most demanding operators.</p>
+        </div>
+
+        <!-- Bento grid -->
+        <div class="bento-grid">
+          <div class="bento b-overview">
+            <div class="bento-icon"><i class="ph-fill ph-buildings"></i></div>
+            <h3 data-i18n="about.overview.title">Company Overview</h3>
+            <p data-i18n="about.overview.body">Founded in 1968, our group specialises in the design, manufacture and commissioning of traction substations, catenary systems, SCADA and railway power distribution — from urban metros to 25kV mainlines.</p>
+          </div>
+
+          <div class="bento b-manufacturing" style="background-image: linear-gradient(rgba(5,5,10,0.55), rgba(5,5,10,0.85)), url('https://images.unsplash.com/photo-1496247749665-49cf5b1022e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxpbmR1c3RyaWFsJTIwZW5naW5lZXJpbmclMjBtYW51ZmFjdHVyaW5nfGVufDB8fHx8MTc4NTEzOTcwNXww&ixlib=rb-4.1.0&q=85');">
+            <div class="bento-icon amber"><i class="ph-fill ph-factory"></i></div>
+            <h3 data-i18n="about.manufacturing.title">Manufacturing Excellence</h3>
+            <p data-i18n="about.manufacturing.body">28,000 m² of production halls with in-house transformer winding, LV/MV switchgear assembly, and full-load testing bays. Every unit is tested to IEC 62271 &amp; EN 50121 before shipment.</p>
+          </div>
+
+          <div class="bento b-rnd">
+            <div class="bento-icon cyan"><i class="ph-fill ph-atom"></i></div>
+            <h3 data-i18n="about.rnd.title">Research &amp; Development</h3>
+            <p data-i18n="about.rnd.body">A 60-engineer R&amp;D division develops proprietary rectifier control, digital protection relays, and predictive-maintenance algorithms tuned for high-speed and heavy-haul operations.</p>
+            <ul class="mini-list">
+              <li><i class="ph ph-check-circle"></i><span data-i18n="about.rnd.p1">Digital twin simulation</span></li>
+              <li><i class="ph ph-check-circle"></i><span data-i18n="about.rnd.p2">Predictive AI diagnostics</span></li>
+              <li><i class="ph ph-check-circle"></i><span data-i18n="about.rnd.p3">SIL-2 certified firmware</span></li>
+            </ul>
+          </div>
+
+          <div class="bento b-service">
+            <div class="bento-icon"><i class="ph-fill ph-headset"></i></div>
+            <h3 data-i18n="about.service.title">Global Service Network</h3>
+            <p data-i18n="about.service.body">24/7 remote diagnostics with field teams stationed in 14 countries. Median critical-response time on service contracts: <strong>4 hours 12 minutes</strong>.</p>
+          </div>
+
+          <div class="bento b-engineering" style="background-image: linear-gradient(rgba(5,5,10,0.55), rgba(5,5,10,0.85)), url('https://images.unsplash.com/photo-1717386255773-1e3037c81788?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZW5naW5lZXJpbmclMjBtYW51ZmFjdHVyaW5nfGVufDB8fHx8MTc4NTEzOTcwNXww&ixlib=rb-4.1.0&q=85');">
+            <div class="bento-icon amber"><i class="ph-fill ph-gear-six"></i></div>
+            <h3 data-i18n="about.eng.title">Engineering Capabilities</h3>
+            <p data-i18n="about.eng.body">From concept to commissioning — feasibility studies, EPC delivery, and lifetime support for 1.5kV DC, 3kV DC, 15kV AC and 25kV AC systems.</p>
+          </div>
+
+          <div class="bento b-certifications">
+            <div class="bento-icon cyan"><i class="ph-fill ph-medal"></i></div>
+            <h3 data-i18n="about.cert.title">Certifications</h3>
+            <div class="cert-grid">
+              <span class="cert-pill">ISO 9001</span>
+              <span class="cert-pill">ISO 14001</span>
+              <span class="cert-pill">ISO 45001</span>
+              <span class="cert-pill">IRIS Silver</span>
+              <span class="cert-pill">EN 50126</span>
+              <span class="cert-pill">CE / EAC</span>
+            </div>
+          </div>
+
+          <div class="bento b-reach">
+            <div class="bento-icon"><i class="ph-fill ph-globe-hemisphere-east"></i></div>
+            <h3 data-i18n="about.reach.title">Global Reach</h3>
+            <div class="reach-stats">
+              <div><span class="rs-num">62</span><span class="rs-lab" data-i18n="about.reach.countries">Countries</span></div>
+              <div><span class="rs-num">500+</span><span class="rs-lab" data-i18n="about.reach.projects">Projects</span></div>
+              <div><span class="rs-num">14</span><span class="rs-lab" data-i18n="about.reach.offices">Service Hubs</span></div>
+              <div><span class="rs-num">1,200</span><span class="rs-lab" data-i18n="about.reach.employees">Employees</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="section-head" style="margin-top:96px">
+          <span class="section-eyebrow" data-i18n="about.timeline.eyebrow">Milestones</span>
+          <h2 class="section-title" data-i18n="about.timeline.title">Five Decades of Rail Innovation</h2>
+        </div>
+        <div class="timeline" data-testid="timeline">
+          <div class="tl-track"></div>
+          <div class="tl-item"><div class="tl-year">1968</div><div class="tl-card"><h4 data-i18n="tl.1968.t">Foundation</h4><p data-i18n="tl.1968.b">SAFOP is founded in Pordenone, Italy, producing rotating machines for national rail.</p></div></div>
+          <div class="tl-item"><div class="tl-year">1985</div><div class="tl-card"><h4 data-i18n="tl.1985.t">Traction Substations</h4><p data-i18n="tl.1985.b">Delivery of the first turnkey 3kV DC traction substation for Ferrovie dello Stato.</p></div></div>
+          <div class="tl-item"><div class="tl-year">2001</div><div class="tl-card"><h4 data-i18n="tl.2001.t">Global Expansion</h4><p data-i18n="tl.2001.b">First international EPC contracts across the Middle East and North Africa.</p></div></div>
+          <div class="tl-item"><div class="tl-year">2012</div><div class="tl-card"><h4 data-i18n="tl.2012.t">HYT Engineering</h4><p data-i18n="tl.2012.b">HYT Engineering joins the group, adding metro electrification expertise.</p></div></div>
+          <div class="tl-item"><div class="tl-year">2019</div><div class="tl-card"><h4 data-i18n="tl.2019.t">Digital Twin</h4><p data-i18n="tl.2019.b">Launch of proprietary Digital Twin platform for predictive substation maintenance.</p></div></div>
+          <div class="tl-item"><div class="tl-year">2024</div><div class="tl-card"><h4 data-i18n="tl.2024.t">500th Project</h4><p data-i18n="tl.2024.b">500th commissioned substation delivered — Riyadh Metro Line 6.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PRODUCTS / SOLUTIONS ---------- -->
+    <section class="screen screen-products" id="screen-products" data-testid="screen-products">
+      <div class="scroll-shell">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="prod.eyebrow">Portfolio</span>
+          <h2 class="section-title" data-i18n="prod.title">Turnkey Solutions for Every Rail Voltage</h2>
+          <p class="section-lead" data-i18n="prod.lead">Modular, standards-compliant railway power systems — engineered, tested and commissioned by a single accountable partner.</p>
+        </div>
+
+        <div class="products-grid" data-testid="products-grid">
+          <article class="product-card" data-testid="product-substations">
+            <div class="pc-icon"><i class="ph-fill ph-lightning"></i></div>
+            <h3 data-i18n="prod.substations.t">Traction Substations</h3>
+            <p data-i18n="prod.substations.b">Modular DC (750V–3kV) and AC (15–25kV) substations, prefabricated skids, walk-in shelters and outdoor GIS solutions.</p>
+            <ul class="pc-list">
+              <li><span data-i18n="prod.substations.f1">Rectifier &amp; inverter units</span></li>
+              <li><span data-i18n="prod.substations.f2">SCADA-ready protection</span></li>
+              <li><span data-i18n="prod.substations.f3">Prefab plug-and-play skids</span></li>
+            </ul>
+          </article>
+
+          <article class="product-card" data-testid="product-catenary">
+            <div class="pc-icon amber"><i class="ph-fill ph-tree-structure"></i></div>
+            <h3 data-i18n="prod.catenary.t">Overhead Catenary Systems</h3>
+            <p data-i18n="prod.catenary.b">Contact wire, cantilever assemblies and tensioning devices for tram, metro, freight and high-speed lines up to 350 km/h.</p>
+            <ul class="pc-list">
+              <li><span data-i18n="prod.catenary.f1">Rigid conductor bar</span></li>
+              <li><span data-i18n="prod.catenary.f2">Auto-tensioning devices</span></li>
+              <li><span data-i18n="prod.catenary.f3">Section insulators</span></li>
+            </ul>
+          </article>
+
+          <article class="product-card" data-testid="product-scada">
+            <div class="pc-icon cyan"><i class="ph-fill ph-monitor"></i></div>
+            <h3 data-i18n="prod.scada.t">SCADA &amp; Control</h3>
+            <p data-i18n="prod.scada.b">IEC 61850 SCADA/RTU solutions with digital twin dashboards and predictive analytics for lifecycle asset management.</p>
+            <ul class="pc-list">
+              <li><span data-i18n="prod.scada.f1">Multi-vendor gateway</span></li>
+              <li><span data-i18n="prod.scada.f2">Cyber-secure IEC 62443</span></li>
+              <li><span data-i18n="prod.scada.f3">Predictive AI diagnostics</span></li>
+            </ul>
+          </article>
+
+          <article class="product-card" data-testid="product-testing">
+            <div class="pc-icon"><i class="ph-fill ph-flask"></i></div>
+            <h3 data-i18n="prod.testing.t">Testing &amp; Commissioning</h3>
+            <p data-i18n="prod.testing.b">Type-testing, factory-acceptance and on-site commissioning services accredited to EN 50126 / 50129.</p>
+            <ul class="pc-list">
+              <li><span data-i18n="prod.testing.f1">Full-load FAT bays</span></li>
+              <li><span data-i18n="prod.testing.f2">On-site SAT teams</span></li>
+              <li><span data-i18n="prod.testing.f3">HV impulse testing</span></li>
+            </ul>
+          </article>
+
+          <article class="product-card" data-testid="product-service">
+            <div class="pc-icon amber"><i class="ph-fill ph-wrench"></i></div>
+            <h3 data-i18n="prod.service.t">Lifetime Service</h3>
+            <p data-i18n="prod.service.b">24/7 remote monitoring, spares logistics and on-call intervention with SLA-guaranteed response times.</p>
+            <ul class="pc-list">
+              <li><span data-i18n="prod.service.f1">Remote diagnostics</span></li>
+              <li><span data-i18n="prod.service.f2">Managed spares stock</span></li>
+              <li><span data-i18n="prod.service.f3">Refurbishment programs</span></li>
+            </ul>
+          </article>
+
+          <article class="product-card" data-testid="product-rolling-stock">
+            <div class="pc-icon cyan"><i class="ph-fill ph-train-simple"></i></div>
+            <h3 data-i18n="prod.rolling.t">Onboard Power</h3>
+            <p data-i18n="prod.rolling.b">Auxiliary converters, battery chargers and HVAC power supplies for locomotives, EMUs and light-rail vehicles.</p>
+            <ul class="pc-list">
+              <li><span data-i18n="prod.rolling.f1">Static converters</span></li>
+              <li><span data-i18n="prod.rolling.f2">Regenerative braking</span></li>
+              <li><span data-i18n="prod.rolling.f3">Low-noise inductors</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT / LET'S CONNECT ---------- -->
+    <section class="screen screen-contact" id="screen-contact" data-testid="screen-contact">
+      <div class="scroll-shell">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="contact.eyebrow">Let's Connect</span>
+          <h2 class="section-title" data-i18n="contact.title">Start a Conversation. Take it With You.</h2>
+          <p class="section-lead" data-i18n="contact.lead">Scan a QR code to save our details on your phone — no typing required.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: contact info -->
+          <div class="contact-info glass-card" data-testid="contact-info">
+            <h3 data-i18n="contact.info.title">Headquarters</h3>
+            <div class="ci-row"><i class="ph-fill ph-buildings"></i><div><span class="ci-label" data-i18n="contact.info.company">Company</span><strong>HYT Engineering &amp; SAFOP S.p.A.</strong></div></div>
+            <div class="ci-row"><i class="ph-fill ph-map-pin"></i><div><span class="ci-label" data-i18n="contact.info.address">Address</span><strong>Via dell'Industria 12, 33170 Pordenone, Italy</strong></div></div>
+            <div class="ci-row"><i class="ph-fill ph-phone"></i><div><span class="ci-label" data-i18n="contact.info.phone">Phone</span><strong>+39 0434 555 100</strong></div></div>
+            <div class="ci-row"><i class="ph-fill ph-envelope-simple"></i><div><span class="ci-label" data-i18n="contact.info.email">Email</span><strong>info@hyt-safop.com</strong></div></div>
+            <div class="ci-row"><i class="ph-fill ph-globe"></i><div><span class="ci-label" data-i18n="contact.info.web">Website</span><strong>www.hyt-safop.com</strong></div></div>
+
+            <div class="contact-cta">
+              <div class="cta-lottie">
+                <i class="ph-fill ph-device-mobile"></i>
+                <div class="cta-arrow"><i class="ph-bold ph-arrow-right"></i></div>
+                <i class="ph-fill ph-qr-code"></i>
+              </div>
+              <div>
+                <h4 data-i18n="contact.cta.title">Skip typing — scan and go</h4>
+                <p data-i18n="contact.cta.body">Every QR code opens directly on your phone. Save contact, download catalogue, or share feedback in seconds.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: QR grid -->
+          <div class="qr-grid" data-testid="qr-grid">
+            <div class="qr-card" data-testid="qr-website">
+              <div class="qr-canvas-wrap"><img class="qr-canvas" alt="QR" data-qr-url="https://www.hyt-safop.com" /></div>
+              <div class="qr-meta">
+                <div class="qr-icon"><i class="ph-fill ph-globe"></i></div>
+                <div>
+                  <h4 data-i18n="contact.qr.web.t">Company Website</h4>
+                  <p data-i18n="contact.qr.web.b">Full product portfolio &amp; case studies</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-card highlight" data-testid="qr-catalogue">
+              <div class="qr-canvas-wrap"><img class="qr-canvas" alt="QR" data-qr-url="https://www.hyt-safop.com/catalogue.pdf" /></div>
+              <div class="qr-meta">
+                <div class="qr-icon amber"><i class="ph-fill ph-file-pdf"></i></div>
+                <div>
+                  <h4 data-i18n="contact.qr.cat.t">Digital Catalogue</h4>
+                  <p data-i18n="contact.qr.cat.b">Download the 2026 product PDF</p>
+                </div>
+              </div>
+              <span class="qr-badge"><i class="ph-fill ph-star"></i><span data-i18n="contact.qr.popular">Most Scanned</span></span>
+            </div>
+
+            <div class="qr-card" data-testid="qr-vcard">
+              <div class="qr-canvas-wrap"><img class="qr-canvas" alt="QR" data-qr-vcard="true" /></div>
+              <div class="qr-meta">
+                <div class="qr-icon cyan"><i class="ph-fill ph-address-book"></i></div>
+                <div>
+                  <h4 data-i18n="contact.qr.vc.t">Save Our Contact</h4>
+                  <p data-i18n="contact.qr.vc.b">Add HYT-SAFOP to your address book</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-card" data-testid="qr-feedback">
+              <div class="qr-canvas-wrap"><img class="qr-canvas" alt="QR" data-qr-url="https://www.hyt-safop.com/feedback" /></div>
+              <div class="qr-meta">
+                <div class="qr-icon"><i class="ph-fill ph-chat-circle-text"></i></div>
+                <div>
+                  <h4 data-i18n="contact.qr.fb.t">Share Feedback</h4>
+                  <p data-i18n="contact.qr.fb.b">Tell us about your visit</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-card mobile-lead" data-testid="qr-lead">
+              <div class="qr-canvas-wrap"><img class="qr-canvas" alt="QR" data-qr-url="https://www.hyt-safop.com/enquire" /></div>
+              <div class="qr-meta">
+                <div class="qr-icon amber"><i class="ph-fill ph-paper-plane-tilt"></i></div>
+                <div>
+                  <h4 data-i18n="contact.qr.enq.t">Enquire on Mobile</h4>
+                  <p data-i18n="contact.qr.enq.b">Fast mobile-friendly enquiry form</p>
+                </div>
+              </div>
+              <span class="qr-badge accent"><i class="ph-fill ph-lightning"></i><span data-i18n="contact.qr.fast">Fastest Reply</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="project-modal" data-testid="project-modal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-modal-close data-testid="project-modal-close" aria-label="Close"><i class="ph ph-x"></i></button>
+      <div class="modal-hero">
+        <div class="mh-flag" id="pm-flag"></div>
+        <div>
+          <span class="mh-country" id="pm-country"></span>
+          <h3 class="mh-title" id="pm-title"></h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="mh-desc" id="pm-desc"></p>
+        <div class="pm-stats">
+          <div><span class="pms-l" data-i18n="modal.year">Year</span><strong id="pm-year"></strong></div>
+          <div><span class="pms-l" data-i18n="modal.scope">Scope</span><strong id="pm-scope"></strong></div>
+          <div><span class="pms-l" data-i18n="modal.voltage">Voltage</span><strong id="pm-voltage"></strong></div>
+          <div><span class="pms-l" data-i18n="modal.value">Client</span><strong id="pm-client"></strong></div>
+        </div>
+        <div class="pm-tags" id="pm-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LOADER ================= -->
+  <div id="app-loader" data-testid="app-loader">
+    <div class="loader-brand">
+      <div class="loader-mark"><i class="ph-fill ph-lightning"></i></div>
+      <span class="loader-name">HYT · SAFOP</span>
+    </div>
+    <div class="loader-line"><div class="loader-fill"></div></div>
+    <span class="loader-text">Initialising Global Network…</span>
+  </div>
+
+  <!-- App scripts -->
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/app.js"></script>
+</body>
 </html>
